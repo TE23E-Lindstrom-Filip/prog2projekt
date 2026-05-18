@@ -15,4 +15,33 @@ public class Magazines extends Publications {
             this.publishedyear = publishedyear;
     }
 
+    public int getIssuenumber() {
+        return issueNumber;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public int getPublishedyear () {
+        return publishedyear;
+    }
+
+    public void setIssuenumber(int issuenumber) {
+        this.issueNumber = issuenumber;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;   
+    }
+
+    public void setPublishedyear(int publishedyear) {
+        this.publishedyear = publishedyear;
+    }
+
+    @Override 
+    public String toString() {
+        return "Tidning - " + super.toString() +  ", Utgåvenummer: " + issueNumber + 
+        ", katergori: " + category + ", Utgivningsår:" + publishedyear;
+    }
 }
