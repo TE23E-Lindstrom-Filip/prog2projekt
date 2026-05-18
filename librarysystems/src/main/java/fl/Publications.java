@@ -3,18 +3,38 @@ public class Publications {
     //Attribut i klassen som barnklasserna kommer ärva (det som är gemnsammt för alla klasser)
     protected String id;
     protected String title;
-    protected boolean isavailable;
+    protected boolean isAvailable;
 
     // Konstruktor för publikationer
-    public Publications( String id,String title, boolean isavailable){
+    public Publications( String id,String title, boolean isAvailable){
         this.id = id;
         this.title = title;
-        this.isavailable = isavailable;
+        this.isAvailable = isAvailable;
+    }
+
+    public String getId(){
+        return id;
+    }
+
+    public String getTitle (){
+        return title;
+    }
+
+    public boolean getIsavailable(){
+        return isAvailable;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setIsavailable(boolean isAvailable) {
+        this.isAvailable = isAvailable;
     }
 
     @Override
     public String toString(){
         return "ID: " + id + ", Titel: " + title +
-        "Tillgänglig: " + (isavailable ? "ja" : "Nej");
+        "Tillgänglig: " + (isAvailable ? "ja" : "Nej");
    }
 }
