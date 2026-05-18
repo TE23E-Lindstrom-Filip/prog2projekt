@@ -16,6 +16,26 @@ public class Books extends Publications{
             this.pages = pages;
         }
 
+    public String getAuthor(){
+        return author;
+    }    
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public int getPages (){
+        return pages;
+    }
+
+    public void setAuthor (String author) {
+        this.author = author;
+    }
+
+    public void setGenre (String genre) {
+        this.genre = genre;
+    }
+
     @Override
     public String toString(){
         return "Bok - " + super.toString() + "författare: + author: " + ", Genre: " + genre + ", Sidor: " + pages; 
