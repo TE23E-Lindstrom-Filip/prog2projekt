@@ -18,7 +18,7 @@ public class Main {
         boolean running = true;
         while (running) {
             visaMeny();
-            int val = Integer.parseInt(scanner.nextLine());
+            int val = lassInVal();
             switch (val) {
                 case 1: hamtaBocker(); break;
                 case 2: hamtaTidningar();    break;
@@ -46,5 +46,15 @@ public class Main {
         System.out.println("6. Avsluta");
         System.out.println("Välj (1-6):");
     }
+
+    private static int lassInVal(){
+       try {
+        return Integer.parseInt(scanner.nextLine());
+       } catch (NumberFormatException e) {
+        return -1;
+       } 
+    }
+
+    
 
 }
