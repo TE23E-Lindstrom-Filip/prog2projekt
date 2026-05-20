@@ -9,6 +9,33 @@ public class Main {
     private static ArrayList<Books> bookList = new ArrayList<>();
     private static ArrayList<Magazines> magazineList = new ArrayList<>();
     private static Scanner scanner = new Scanner(System.in);
+    
     private static final String SERVER_URL = "http://10.151.168.5:3134/";
+     
+    public static void main(String[] args) {
+        System.out.println("=== Välkommen till LibrarySystems! ===");
+    
+        boolean running = true;
+        while (running) {
+            visaMeny();
+            int val = Integer.parseInt(scanner.nextLine());
+            switch (val) {
+                case 1: hamtaBocker(); break;
+                case 2: hamtaTidningar();    break;
+                case 3: skrivutPublikationer(); break;
+                case 4: laggTillBok(); break;
+                case 5: laggTillTidning(); break;
+                case 6: System.out.println("!Avslutar librarysystems!");
+                running = false;
+                break;
+                default:
+                    System.out.println("ogiltigt val. Försök igen!");
+            }
+        }
+        scanner.close();
+        Unirest.shutDown();
+    }
 
+    
 }
+
