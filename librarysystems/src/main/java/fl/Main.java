@@ -99,4 +99,38 @@ public class Main {
             System.out.println("No " + e.getMessage());
         }
     }
+
+    private static void hamtaTidningar(){
+        System.out.println(" --- Hämta tidningar från server ---");
+    try {
+         HttpResponse<JsonNode> response = Unirest.get(SERVER_URL + "/magazines").asJson();
+     
+
+    if (response.getStatus() != 200) {
+            System.out.println("Server svarade med status" + response.getStatus());
+            return;
+        }
+    
+   JSONArray magazinesArray = response.getBody().getObject().getJSONArray("magazines");
+    
+   magazineList.clear();
+   for (int i = 0; i < magazinesArray.length(); i++){
+        JSONObject m = magazinesArray.getJSONObject(i);
+        magazineList.add(new Magazines(
+        m.getString("id"),
+        m.getString("title"),
+        m.getBoolean("isAvailable"),
+        m.getInt("issuenumber"),
+        m.getString("category"),
+        m.getInt("publishedÿear")
+    ));
+    }
+    System.out.println("Yes" + magazineList.size() +"Tidningar hämtade!");
+
+
+    } catch (Exception e) {
+        System.out.println("Fel" + e.getMessage());
+    }
+
+    }
 }
