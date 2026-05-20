@@ -36,6 +36,15 @@ public class Main {
         Unirest.shutDown();
     }
 
-    
-}
+    private static Void visaMeny(){
+        System.out.println(" ---- Huvudmeny ----");
+        System.out.println("1. Hämta böcker från server");
+        System.out.println("2. Hämta tidningar från server");
+        System.out.println("3. Skriv ut böcker och tidningar");
+        System.out.println("4. Lägg till bok");
+        System.out.println("Lägg till tidning");
+        System.out.println("6. Avsluta");
+        System.out.println("Välj (1-6):");
+    }
 
+}
