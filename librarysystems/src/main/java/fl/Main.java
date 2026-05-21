@@ -100,37 +100,56 @@ public class Main {
         }
     }
 
-    private static void hamtaTidningar(){
+    private static void hamtaTidningar() {
         System.out.println(" --- Hämta tidningar från server ---");
-    try {
-         HttpResponse<JsonNode> response = Unirest.get(SERVER_URL + "/magazines").asJson();
-     
+        try {
+            HttpResponse<JsonNode> response = Unirest.get(SERVER_URL + "/magazines").asJson();
 
-    if (response.getStatus() != 200) {
-            System.out.println("Server svarade med status" + response.getStatus());
-            return;
+            if (response.getStatus() != 200) {
+                System.out.println("Server svarade med status" + response.getStatus());
+                return;
+            }
+
+            JSONArray magazinesArray = response.getBody().getObject().getJSONArray("magazines");
+
+            magazineList.clear();
+            for (int i = 0; i < magazinesArray.length(); i++) {
+                JSONObject m = magazinesArray.getJSONObject(i);
+                magazineList.add(new Magazines(
+                        m.getString("id"),
+                        m.getString("title"),
+                        m.getBoolean("isAvailable"),
+                        m.getInt("issuenumber"),
+                        m.getString("category"),
+                        m.getInt("publishedÿear")));
+            }
+            System.out.println("Yes" + magazineList.size() + "Tidningar hämtade!");
+
+        } catch (Exception e) {
+            System.out.println("Fel" + e.getMessage());
         }
+    }
+
+    private static void skrivutPublikationer() {
+        System.out.println(" --- Böcker --- ");
+
+        if (bookList.isEmpty()) {
+            System.out.println("Inga böcker hämtade ännu!");
+        } else {
+            for (int i = 0; i < bookList.size(); i++) {
+                System.out.println((i + 1) + " . " + bookList.get(i));
+            }
+        }
+
+        System.out.println(" --- Tidningar ---");
+        if (magazineList.isEmpty()) {
+            System.out.println("Inga tidningar hämtade ännu.");
+        } else {
+            for (int i = 0; i < magazineList.size(); i++) {
+                System.out.println((i + 1) + "." + magazineList.get(i));
+            }
+        }
+    }
+
     
-   JSONArray magazinesArray = response.getBody().getObject().getJSONArray("magazines");
-    
-   magazineList.clear();
-   for (int i = 0; i < magazinesArray.length(); i++){
-        JSONObject m = magazinesArray.getJSONObject(i);
-        magazineList.add(new Magazines(
-        m.getString("id"),
-        m.getString("title"),
-        m.getBoolean("isAvailable"),
-        m.getInt("issuenumber"),
-        m.getString("category"),
-        m.getInt("publishedÿear")
-    ));
-    }
-    System.out.println("Yes" + magazineList.size() +"Tidningar hämtade!");
-
-
-    } catch (Exception e) {
-        System.out.println("Fel" + e.getMessage());
-    }
-
-    }
 }
