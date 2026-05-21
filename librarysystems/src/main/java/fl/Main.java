@@ -151,12 +151,12 @@ public class Main {
         }
     }
 
-    private static void laggTillBok(){
+    private static void laggTillBok() {
         System.out.println(" --- lägg till ny bok ---");
-        
+
         System.out.println("Titel: ");
         String title = scanner.nextLine();
-        
+
         System.out.println("Författare: ");
         String author = scanner.nextLine();
 
@@ -168,11 +168,32 @@ public class Main {
 
         String id = "LOCAL_B" + (bookList.size() + 1);
         Books nyBok = new Books(id, title, true, author, genre, pages);
- 
+
         bookList.add(nyBok);
 
         System.out.println("Yes Bok tillagd:" + nyBok);
     }
 
-    
+    private static void laggTillTidning() {
+        System.out.println(" --- Lägg till ny Tidning ---");
+
+        System.out.println("Titel: ");
+        String title = scanner.nextLine();
+
+        System.out.println("Utgåvenummer: ");
+        int issuenumber = Integer.parseInt(scanner.nextLine());
+
+        System.out.println("Kategori: ");
+        String category = scanner.nextLine();
+
+        System.out.println("Utgivningsår: ");
+        int publishedyear = Integer.parseInt(scanner.nextLine());
+
+        String id = "LOCAL_M" + (magazineList.size() + 1);
+        Magazines nyTidning = new Magazines(id, title, true, issuenumber, category, publishedyear);
+
+        magazineList.add(nyTidning);
+
+        System.out.println("Yes Ny tidning tillagd: " + nyTidning);
+    }
 }
