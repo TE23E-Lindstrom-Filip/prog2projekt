@@ -1,7 +1,6 @@
 package fl;
 
 import java.util.ArrayList;
-import java.util.ArrayList;
 import java.util.Scanner;
 import kong.unirest.Unirest;
 import kong.unirest.json.JSONArray;
@@ -51,13 +50,13 @@ public class Main {
         Unirest.shutDown();
     }
 
-    private static Void visaMeny() {
+    private static void visaMeny() {
         System.out.println(" ---- Huvudmeny ----");
         System.out.println("1. Hämta böcker från server");
         System.out.println("2. Hämta tidningar från server");
         System.out.println("3. Skriv ut böcker och tidningar");
         System.out.println("4. Lägg till bok");
-        System.out.println("Lägg till tidning");
+        System.out.println("5. Lägg till tidning");
         System.out.println("6. Avsluta");
         System.out.println("Välj (1-6):");
     }
@@ -80,7 +79,7 @@ public class Main {
                 return;
             }
 
-            JSONArray booksArray = response.getBody().getObject().getJSONArray("books");
+            JSONArray booksArray = response.getBody().getArray();
 
             bookList.clear();
             for (int i = 0; i < booksArray.length(); i++) {
@@ -110,7 +109,7 @@ public class Main {
                 return;
             }
 
-            JSONArray magazinesArray = response.getBody().getObject().getJSONArray("magazines");
+            JSONArray magazinesArray = response.getBody().getArray();
 
             magazineList.clear();
             for (int i = 0; i < magazinesArray.length(); i++) {
