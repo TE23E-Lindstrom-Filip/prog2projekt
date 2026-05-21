@@ -151,5 +151,28 @@ public class Main {
         }
     }
 
+    private static void laggTillBok(){
+        System.out.println(" --- lägg till ny bok ---");
+        
+        System.out.println("Titel: ");
+        String title = scanner.nextLine();
+        
+        System.out.println("Författare: ");
+        String author = scanner.nextLine();
+
+        System.out.println("Genre");
+        String genre = scanner.nextLine();
+
+        System.out.println("Antal sidor: ");
+        int pages = Integer.parseInt(scanner.nextLine());
+
+        String id = "LOCAL_B" + (bookList.size() + 1);
+        Books nyBok = new Books(id, title, true, author, genre, pages);
+ 
+        bookList.add(nyBok);
+
+        System.out.println("Yes Bok tillagd:" + nyBok);
+    }
+
     
 }
